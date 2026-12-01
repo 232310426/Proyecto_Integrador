@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - TAESCORE</title>
+    <style>
+       
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; }
+        .dashboard { display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: #001a8d; color: white; padding: 20px; display: flex; flex-direction: column; }
+        .logo img { width: 100px; display: block; margin: 0 auto 30px; }
+        
+        /* BOTONES DEL MENU */
+        .menu a { 
+            display: block; padding: 15px; color: white; text-decoration: none; 
+            border-radius: 8px; margin-bottom: 5px; transition: 0.3s; 
+            border: 1px solid rgba(255,255,255,0.1); 
+        }
+        .menu a:hover { 
+            background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px); box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        /* PERFIL */
+        .user-link { 
+            margin-top: auto; text-decoration: none; color: white; padding: 15px; 
+            border-top: 1px solid rgba(255,255,255,0.2); transition: 0.3s;
+        }
+        .user-link:hover { background: rgba(255,255,255,0.1); color: #e0e0e0; }
+
+        /* CERRAR SESION */
+        .logout-btn { 
+            background: #8d3330; color: white; border: 1px solid rgba(255,255,255,0.3); 
+            padding: 12px; border-radius: 8px; cursor: pointer; margin-top: 10px; 
+            font-weight: bold; transition: 0.3s; width: 100%;
+        }
+        .logout-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); background: #c9302c; }
+
+        .main { flex-grow: 1; padding: 40px; }
+        .grid-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-left: 5px solid #357abd; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="logo"><img src="{% static 'img/taekwondo.png' %}" alt="Taekwondo"></div>
+        <nav class="menu">
+            <a href="{% url 'gestionar_sede' %}">Configurar Sede</a>
+            <a href="{% url 'escuelas' %}">Escuelas</a>
+            <a href="{% url 'peleadores' %}">Peleadores</a>
+            <a href="{% url 'jueces' %}">Jueces</a>
+            <a href="{% url 'arbitros' %}">Árbitros</a>
+            <a href="{% url 'generar_pdf' %}">Generar PDF</a>
+            <a href="{% url 'estadisticas_generales' %}">Estadísticas</a>
+        </nav>
+        
+        <a href="{% url 'perfil' %}" class="user-link">
+            <div><p style="margin:0;">Administrador</p><span>@{{ request.session.admin_nombre|default:"admin" }}</span></div>
+        </a>
+        
+        <form id="logout-form" method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Cerrar sesión</button>
+        </form>
+    </aside>
+
+    <main class="main">
+        <h1>Bienvenido, {{ request.session.admin_nombre|default:"Administrador" }}!</h1>
+        
+        <div class="grid-actions">
+            <div class="card" style="border-left: 5px solid #d9534f;">
+                <h3>Análisis de Datos</h3>
+                <p>Checa las gráficas de rendimiento.</p>
+            </div>
+            <div class="card">
+                <h3>Estadísticas Rápidas</h3>
+                <p>Gestiona el progreso del torneo desde aquí.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="modal-logout" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; padding:40px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); width: 300px;">
+        <h3 style="margin-top:0;">¿Cerrar sesión?</h3>
+        <p>¿Estás seguro que quieres salir de TAEKSCORE?</p>
+        <div style="display:flex; justify-content:space-around; margin-top:20px;">
+            <button onclick="document.getElementById('modal-logout').style.display='none'" style="padding:10px 25px; cursor:pointer; border-radius:5px; border:1px solid #ccc;">No</button>
+            <button onclick="document.getElementById('logout-form').submit()" style="padding:10px 25px; background:#8d3330; color:white; border:none; cursor:pointer; border-radius:5px;">Sí, salir</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('logout-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('modal-logout').style.display = 'flex';
+    });
+</script>
+
+</body>
+</html>

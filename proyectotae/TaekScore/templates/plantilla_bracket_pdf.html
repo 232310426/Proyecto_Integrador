@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page { size: letter landscape; margin: 10mm; }
+        body { font-family: 'Helvetica', sans-serif; color: #2c3e50; }
+        
+        .header { border-bottom: 3px solid #2c3e50; padding-bottom: 10px; margin-bottom: 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; text-transform: uppercase; }
+        .header h2 { margin: 5px 0 0 0; font-size: 18px; color: #7f8c8d; }
+
+        .bracket-container { display: flex; align-items: center; justify-content: space-around; margin-top: 30px; }
+        .columna { display: flex; flex-direction: column; gap: 30px; }
+        
+        .comp-box { border: 1px solid #95a5a6; padding: 10px; width: 220px; border-radius: 4px; background: #fff; }
+        .comp-box.azul { border-left: 10px solid #3498db; }
+        .comp-box.rojo { border-left: 10px solid #e74c3c; }
+        
+        .name-txt { font-weight: bold; font-size: 12px; display: block; }
+        .school-txt { font-size: 9px; color: #7f8c8d; display: block; margin-top: 3px; text-transform: uppercase; }
+        
+        .final-box { border: 2px dashed #95a5a6; padding: 25px; width: 220px; background: #fdfdfd; }
+
+        .podium-box { border: 2px solid #2c3e50; width: 300px; }
+        .podium-header { background: #2c3e50; color: white; padding: 10px; text-align: center; font-weight: bold; font-size: 14px; }
+        .podium-table { width: 100%; border-collapse: collapse; }
+        .podium-table td { padding: 12px; border-bottom: 1px solid #ddd; font-size: 13px; font-weight: bold; }
+
+        /* Estilo para la esquina inferior */
+        .footer-info {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            text-align: right;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+{% for g in graficas %}
+    <div class="header">
+        <h1>CUADRO OFICIAL DE ELIMINACIÓN</h1>
+        <h2>{{ g.categoria }} | {{ g.peso_especifico }}</h2>
+    </div>
+
+    <div class="bracket-container">
+        <div class="columna">
+            <div class="comp-box azul"><span class="name-txt">{{ g.p1.nombre }} {{ g.p1.apellido_paterno }}</span><span class="school-txt">{{ g.p1.escuela.nombre_escuela|default:"-" }}</span></div>
+            <div class="comp-box rojo"><span class="name-txt">{{ g.p2.nombre }} {{ g.p2.apellido_paterno }}</span><span class="school-txt">{{ g.p2.escuela.nombre_escuela|default:"-" }}</span></div>
+            <div class="comp-box azul"><span class="name-txt">{{ g.p3.nombre }} {{ g.p3.apellido_paterno }}</span><span class="school-txt">{{ g.p3.escuela.nombre_escuela|default:"-" }}</span></div>
+            <div class="comp-box rojo"><span class="name-txt">{{ g.p4.nombre }} {{ g.p4.apellido_paterno }}</span><span class="school-txt">{{ g.p4.escuela.nombre_escuela|default:"-" }}</span></div>
+        </div>
+
+        <div style="font-size: 40px; color: #bdc3c7;">→</div>
+
+        <div class="columna">
+            <div class="final-box"></div>
+            <div class="final-box"></div>
+        </div>
+
+        <div class="podium-box">
+            <div class="podium-header">RESULTADOS OFICIALES</div>
+            <table class="podium-table">
+                <tr><td>1° Lugar: ________________</td></tr>
+                <tr><td>2° Lugar: ________________</td></tr>
+                <tr><td>3° Lugar: ________________</td></tr>
+                <tr><td>3° Lugar: ________________</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer-info">
+        <strong>Sede:</strong> {{ nombre_sede }}<br>
+        <strong>Fecha:</strong> {{ fecha }}
+    </div>
+
+    <div style="page-break-after: always;"></div>
+{% endfor %}
+
+</body>
+</html>

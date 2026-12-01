@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Perfil</title>
+    <style>
+      
+        body { background-color: #001a8d; margin: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        
+        .header-container { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 30px; background: #8d3330; box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+        }
+        
+       
+        .nav-blue-btn { 
+            background-color: #357abd; color: white !important; padding: 10px 20px; 
+            border-radius: 8px; text-decoration: none; font-weight: 700;
+            transition: 0.3s; border: 2px solid rgba(255,255,255,0.2); 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: inline-block;
+        }
+        .nav-blue-btn:hover { background-color: #2c6699; transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0,0,0,0.4); }
+
+        /* CONTENEDOR Y PANEL */
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .panel { background: #f2f2f2 !important; padding: 30px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        h1 { color: #357abd; margin-top: 0; }
+
+        /* FORMULARIO */
+        .content { display: flex; gap: 40px; margin-top: 20px; }
+        .left { text-align: center; width: 200px; }
+        .right { flex-grow: 1; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        
+        .input-group label { display: block; font-weight: bold; color: #357abd; margin-bottom: 5px; font-size: 0.8em; }
+        .input-group input { 
+            width: 100%; padding: 12px; border-radius: 8px; border: none; 
+            border-left: 5px solid #357abd; background: #e0e0e0; box-sizing: border-box;
+        }
+
+        
+        .buttons { margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end; }
+        .btn-action { 
+            padding: 12px 25px; border-radius: 8px; border: none; font-weight: bold; 
+            cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: 0.3s;
+            text-decoration: none; color: white;
+        }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0,0,0,0.3); }
+        .save-btn { background-color: #28a745; }
+        .back-btn { background-color: #d9534f; }
+    </style>
+</head>
+<body>
+
+<header class="header-container">
+    <nav class="nav-left">
+        <a href="{% url 'perfil' %}" class="nav-blue-btn">⬅ Volver</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="panel">
+        <h1>Editar Perfil</h1>
+
+        {% if messages %}
+            <div id="msg-container" style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+                {% for message in messages %}
+                    <div id="auto-msg" style="padding: 15px; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+            <script>
+                setTimeout(function() { var msg = document.getElementById('auto-msg'); if (msg) { msg.style.display = 'none'; } }, 3000);
+            </script>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="content">
+                <div class="left">
+                    <img id="avatar-preview" src="{% static 'avatares/' %}{{ admin.avatar|default:'avatar1.png' }}" style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid #357abd; object-fit: cover;">
+                    <br><br>
+                    <button type="button" class="nav-blue-btn" onclick="document.getElementById('avatar-selector').style.display='block'">Cambiar Foto</button>
+                    
+                    <div id="avatar-selector" style="display: none; margin-top: 15px;">
+                        <p style="font-size: 0.8em;">Elige un avatar:</p>
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            {% for i in "123" %}
+                            <label>
+                                <input type="radio" name="avatar" value="avatar{{i}}.png" onchange="document.getElementById('avatar-preview').src='{% static 'avatares/avatar' %}{{i}}.png'" style="display: none;">
+                                <img src="{% static 'avatares/avatar' %}{{i}}.png" style="width: 40px; cursor: pointer; border: 2px solid #ddd; border-radius: 50%;">
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right">
+                    <div class="grid">
+                        <div class="input-group"><label>Nombre (s)</label><input type="text" name="nombre" value="{{ admin.nombre }}" required></div>
+                        <div class="input-group"><label>Apellido Paterno</label><input type="text" name="apellido_paterno" value="{{ admin.apellido_paterno }}" required></div>
+                        <div class="input-group"><label>Apellido Materno</label><input type="text" name="apellido_materno" value="{{ admin.apellido_materno|default:'' }}"></div>
+                        <div class="input-group"><label>Correo Electrónico</label><input type="email" name="correo" value="{{ admin.correo }}" required></div>
+                        <div class="input-group"><label>Número de teléfono</label><input type="text" name="telefono" value="{{ admin.telefono|default:'' }}"></div>
+                        <div class="input-group"><label>Localidad</label><input type="text" name="localidad" value="{{ admin.localidad|default:'' }}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn-action save-btn">Guardar Cambios</button>
+                <a href="{% url 'perfil' %}" class="btn-action back-btn">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

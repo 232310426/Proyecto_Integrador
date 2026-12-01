@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TAESCORE - Inicio</title>
+    <style>
+       
+        body { 
+            background-color: #2d2d2d; 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding-bottom: 50px; 
+        }
+
+        
+        .header-diagonal {
+            background: linear-gradient(135deg, #dc3545 40%, #001a8d 40%);
+            color: white;
+            padding: 30px 50px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        .header-diagonal h2 { margin: 0; font-style: italic; }
+
+       
+        .main-card {
+            background: white;
+            margin: -30px 50px 0 50px;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-bottom: 50px; }
+        .hero-text { flex: 1; }
+        .badge { background: #e7f1ff; color: #001a8d; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; }
+        h1 { font-size: 2.5em; color: #333; margin: 20px 0; }
+        .blue { color: #001a8d; }
+        .red { color: #dc3545; }
+
+       
+        .btn { padding: 15px 30px; border-radius: 12px; text-decoration: none; font-weight: bold; margin-right: 15px; transition: 0.3s; display: inline-block; }
+        .btn:hover { transform: scale(1.05); }
+        .btn-primary { background: #1a237e; color: white; }
+        .btn-secondary { background: #8e8e8e; color: white; }
+
+        .hero-img img { width: 350px; }
+
+        
+        .cards { display: flex; gap: 20px; justify-content: center; }
+        .card { 
+            background: #f4f7f6; 
+            padding: 20px; 
+            border-radius: 15px; 
+            text-align: center; 
+            flex: 1;
+            border: 1px solid #e0e0e0;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-diagonal">
+        <h2>TAESCORE</h2>
+    </header>
+
+    <main class="main-card">
+        <section class="hero">
+            <div class="hero-text">
+                <span class="badge">Bienvenido TAESCORE</span>
+                <h1>Registra, visualiza y mejora <br> tu <span class="blue">desempeño</span> en <span class="red">Taekwondo</span></h1>
+                <div class="buttons">
+                    <a href="/registro/" class="btn btn-primary">Register</a>
+                    <a href="/login/" class="btn btn-secondary">Login</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="{% static 'img/taekwondo.png' %}" alt="Taekwondo">
+            </div>
+        </section>
+
+        <section class="cards">
+            <div class="card">Alumnos<br><small style="color:#666;">Gestión y consulta la información.</small></div>
+            <div class="card">Torneos<br><small style="color:#666;">Organiza y lleva registro.</small></div>
+            <div class="card">Combates<br><small style="color:#666;">Registra y revisa fácilmente.</small></div>
+        </section>
+    </main>
+
+</body>
+</html>

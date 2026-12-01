@@ -1,0 +1,91 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (window.performance && window.performance.navigation.type === window.performance.navigation.TYPE_BACK_FORWARD) {
+            return;
+        }
+
+        {% for message in messages %}
+            let titulo = "¡Excelente!";
+            let texto = "{{ message|escapejs }}";
+            let iconType = "{% if message.tags == 'error' %}error{% else %}success{% endif %}";
+            let iconColor = "{% if message.tags == 'error' %}#dc3545{% else %}#28a745{% endif %}";
+
+            // 1. Error general
+            if (iconType === 'error') {
+                titulo = "¡Ups!";
+            } 
+            // 2. Login
+            else if (window.location.href.includes("dashboard") || texto.includes("ingresar")) {
+                titulo = "¡Bienvenido!";
+            }
+            // 3. Registro Admin
+            else if (texto.includes("Registro exitoso") && window.location.href.includes("login")) {
+                titulo = "¡Cuenta Creada!";
+                texto = "Tu cuenta de administrador ha sido registrada. Ya puedes iniciar sesión.";
+            }
+            // 4. Módulo ESCUELAS
+            else if (texto.includes("Escuela") && texto.includes("registrada")) {
+                titulo = "¡Escuela Guardada!";
+            } 
+            else if (texto.includes("actualizada correctamente")) {
+                titulo = "¡Cambios Guardados!";
+            } 
+            else if (texto.includes("Escuela eliminada")) {
+                titulo = "¡Escuela Borrada!";
+                iconColor = "#ffc107";
+            }
+            // 5. Módulo COACHES (¡NUEVO y ESPECÍFICO!)
+            else if (texto.includes("Coach") && texto.includes("registrado")) {
+                titulo = "¡Coach Guardado!";
+            }
+            // 6. Módulo JUECES
+            else if (texto.includes("Juez") && texto.includes("registrado")) {
+                titulo = "¡Juez Guardado!";
+            } 
+            else if (texto.includes("actualizado correctamente") && window.location.href.includes("jueces")) {
+                titulo = "¡Cambios Guardados!";
+            } 
+            else if (texto.includes("Juez eliminado")) {
+                titulo = "¡Juez Borrado!";
+                iconColor = "#ffc107";
+            }
+            // 7. Módulo ÁRBITROS
+            else if (texto.includes("Árbitro") && texto.includes("registrado")) {
+                titulo = "¡Árbitro Guardado!";
+            } 
+            else if (texto.includes("actualizado correctamente") && window.location.href.includes("arbitros")) {
+                titulo = "¡Cambios Guardados!";
+            } 
+            else if (texto.includes("Árbitro eliminado")) {
+                titulo = "¡Árbitro Borrado!";
+                iconColor = "#ffc107";
+            }
+            // 8. Módulo PELEADORES (Ahora más específico para no interferir)
+            else if (texto.includes("Peleador") && texto.includes("registrado")) {
+                titulo = "¡Peleador Guardado!";
+            } 
+            else if (texto.includes("actualizados")) {
+                titulo = "¡Cambios Guardados!";
+            } 
+            else if (texto.includes("eliminado")) {
+                titulo = "¡Registro Borrado!";
+                iconColor = "#ffc107";
+            }
+
+            Swal.fire({
+                icon: iconType,
+                title: titulo,  
+                text: texto,
+                showConfirmButton: false,
+                timer: 2500,  
+                timerProgressBar: true,
+                background: '#ffffff',
+                iconColor: iconColor
+            });
+        {% endfor %}
+    });
+</script>
+{% endif %}

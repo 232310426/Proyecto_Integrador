@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Restauración de contraseña - TAESCORE</title>
+    <link rel="stylesheet" href="{% static 'css/panel_recuperarContraseña.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Restauración de contraseña</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color:#ff4d4d; font-size:0.9em; margin-bottom:15px; text-align:center;">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'recuperar_contrasena' %}">
+            {% csrf_token %}
+
+            {% if paso == 1 %}
+                <div class="input-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="correo_verificar" placeholder="Ingresa tu correo registrado" required>
+                </div>
+                <div class="buttons">
+                    <a href="{% url 'login' %}" class="btn-back">Cancelar</a>
+                    <button type="submit" class="btn-confirm">Siguiente</button>
+                </div>
+
+            {% elif paso == 2 %}
+                <div class="input-group">
+                    <label>Código de verificación</label>
+                    <input type="text" name="codigo" placeholder="Ingresa el código enviado" required>
+                </div>
+                <div class="buttons">
+                    <a href="{% url 'login' %}" class="btn-back">Cancelar</a>
+                    <button type="submit" class="btn-confirm">Verificar</button>
+                </div>
+
+            {% else %}
+                <div class="input-group">
+                    <label>Nueva contraseña</label>
+                    <input type="password" name="nueva_password" placeholder="Ingresa tu nueva contraseña" required>
+                </div>
+                <div class="input-group">
+                    <label>Confirma la nueva contraseña</label>
+                    <input type="password" name="confirmar_password" placeholder="Reingresa tu nueva contraseña" required>
+                </div>
+                <div class="buttons">
+                    <a href="{% url 'login' %}" class="btn-back">Cancelar</a>
+                    <button type="submit" class="btn-confirm">Confirmar</button>
+                </div>
+            {% endif %}
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'recuperar_contrasena' %}?reset=true" style="color: #6c757d; font-size: 0.8em; text-decoration: none;">
+                ¿Error? Reiniciar proceso de recuperación
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

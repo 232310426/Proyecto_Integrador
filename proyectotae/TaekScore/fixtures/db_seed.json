@@ -1,0 +1,125 @@
+[
+  {
+    "model": "TaekScore.escuela",
+    "pk": 1,
+    "fields": {
+      "nombre_escuela": "Tec de Lerdo",
+      "municipio": "Lerdo",
+      "estado": "Durango",
+      "telefono": "8717252371",
+      "correo": "comunicacion@itslerdo.edu.mx"
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 1,
+    "fields": {
+      "nombre": "Alicia",
+      "apellido_paterno": "Mendoza",
+      "apellido_materno": "Celerino",
+      "fecha_nacimiento": "2008-05-20",
+      "sexo": "F",
+      "peso": "50.00",
+      "cinta": "Blanca",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 2,
+    "fields": {
+      "nombre": "Valeria",
+      "apellido_paterno": "Batres",
+      "apellido_materno": "Valenzuela",
+      "fecha_nacimiento": "2008-11-14",
+      "sexo": "F",
+      "peso": "43.00",
+      "cinta": "Blanca",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 3,
+    "fields": {
+      "nombre": "Elihu",
+      "apellido_paterno": "Soriano",
+      "apellido_materno": "Santos",
+      "fecha_nacimiento": "2007-03-05",
+      "sexo": "M",
+      "peso": "50.00",
+      "cinta": "Amarilla",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 4,
+    "fields": {
+      "nombre": "Gael",
+      "apellido_paterno": "Limas",
+      "apellido_materno": "García",
+      "fecha_nacimiento": "2008-09-22",
+      "sexo": "M",
+      "peso": "58.00",
+      "cinta": "Verde",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 5,
+    "fields": {
+      "nombre": "Yeltsin",
+      "apellido_paterno": "Sanchez",
+      "apellido_materno": "Herrera",
+      "fecha_nacimiento": "2006-07-11",
+      "sexo": "M",
+      "peso": "72.00",
+      "cinta": "Negra",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 6,
+    "fields": {
+      "nombre": "Kate Andrea",
+      "apellido_paterno": "Zúñiga",
+      "apellido_materno": "Barrios",
+      "fecha_nacimiento": "2007-01-25",
+      "sexo": "F",
+      "peso": "62.00",
+      "cinta": "Amarilla",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 7,
+    "fields": {
+      "nombre": "Ana",
+      "apellido_paterno": "Monreal",
+      "apellido_materno": "Muro",
+      "fecha_nacimiento": "1999-04-30",
+      "sexo": "F",
+      "peso": "68.00",
+      "cinta": "Negra",
+      "escuela": 1
+    }
+  },
+  {
+    "model": "TaekScore.peleador",
+    "pk": 8,
+    "fields": {
+      "nombre": "Adan",
+      "apellido_paterno": "Aguilar",
+      "apellido_materno": "Lopez",
+      "fecha_nacimiento": "2008-02-18",
+      "sexo": "M",
+      "peso": "54.00",
+      "cinta": "Blanca",
+      "escuela": 1
+    }
+  }
+]

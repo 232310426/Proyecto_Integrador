@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Escuela - TAESCORE</title>
+    <style>
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+            color: white !important;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-zoom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .form-container { display: flex; justify-content: center; padding: 20px; }
+        
+        .card-form {
+            background: white; 
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #ccd6e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background: #fcfcfc;
+        }
+    </style>
+</head>
+<body style="background:#d1d8e0; font-family:Arial; padding:30px; color:#333;">
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #001a8d;">Registrar Nueva Escuela</h1>
+        <p>Completa los datos de la institución.</p>
+    </div>
+    
+    <div class="form-container">
+        <form method="POST" class="card-form">
+            {% csrf_token %}
+            
+            <label><b>Nombre de la Escuela *</b></label>
+            <input type="text" name="nombre_escuela" placeholder="Ej. Instituto Mexicano de Taekwondo" required>
+            
+            <div style="display: flex; gap: 15px;">
+                <div style="flex: 1;">
+                    <label><b>Municipio *</b></label>
+                    <input type="text" name="municipio" placeholder="Ej. Lerdo" required>
+                </div>
+                <div style="flex: 1;">
+                    <label><b>Estado *</b></label>
+                    <input type="text" name="estado" placeholder="Ej. Durango" required>
+                </div>
+            </div>
+            
+            <label><b>Teléfono de Contacto</b></label>
+            <input type="text" name="telefono" placeholder="Ej. 8717XXXXXX">
+
+            <label><b>Correo Electrónico</b></label>
+            <input type="email" name="correo" placeholder="Ej. contacto@escuela.com">
+
+            <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px;">
+                <a href="{% url 'escuelas' %}" class="btn-zoom" style="background: #6c757d; margin-right: 15px;">Cancelar</a>
+                <button type="submit" class="btn-zoom" style="background: #28a745;">Guardar Escuela</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

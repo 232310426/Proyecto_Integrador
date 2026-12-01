@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Puntuaciones</title>
+    <link rel="stylesheet" href="{% static 'css/estilos_puntuaciones.css' %}">
+</head>
+<body>
+
+<div class="scoreboard">
+
+    <!-- LADO AZUL -->
+    <section class="side blue-side">
+
+        <h1>Chung</h1>
+
+        <div class="score-box blue-box">
+            <span id="score-blue">0</span>
+        </div>
+
+        <img src="{% static 'img/Azul.png' %}" class="fighter">
+
+    </section>
+
+
+    <!-- PANEL CENTRAL -->
+    <section class="center-panel">
+
+        <h2>MATCH</h2>
+        <h3>1</h3>
+
+        <div class="timer">
+            2:00
+        </div>
+
+        <h2>ROUND</h2>
+        <h3>1</h3>
+
+        <div class="round-score">
+            80
+        </div>
+
+        <a href="/dashboard/" class="btn-exit">
+            Finalizar combate
+        </a>
+    </section>
+
+
+    <!-- LADO ROJO -->
+    <section class="side red-side">
+
+        <h1>Hong</h1>
+
+        <div class="score-box red-box">
+            <span id="score-red">0</span>
+        </div>
+
+        <img src="{% static 'img/Rojo.png' %}" class="fighter">
+
+    </section>
+
+</div>
+
+</body>
+</html>

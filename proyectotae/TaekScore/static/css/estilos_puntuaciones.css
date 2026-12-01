@@ -1,0 +1,148 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:black;
+    overflow:hidden;
+}
+
+/* SCOREBOARD */
+.scoreboard{
+    display:flex;
+    width:100vw;
+    height:100vh;
+}
+
+/* LADOS */
+.side{
+    flex:1;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:60px;
+}
+
+/* AZUL */
+.blue-side{
+    background:#0b1185;
+}
+
+/* ROJO */
+.red-side{
+    background:#a00000;
+}
+
+/* TITULOS */
+.side h1{
+    color:white;
+    font-size:72px;
+    font-weight:300;
+    margin-bottom:50px;
+}
+
+/* CAJAS SCORE */
+.score-box{
+    width:220px;
+    height:220px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* SCORE AZUL */
+.blue-box{
+    background:#1a22d1;
+}
+
+/* SCORE ROJO */
+.red-box{
+    background:#e10000;
+}
+
+/* NUMEROS */
+.score-box span{
+    color:white;
+    font-size:130px;
+    font-weight:300;
+}
+
+/* PERSONAJES */
+.fighter{
+    position:absolute;
+    bottom:20px;
+    width:160px;
+}
+
+/* PANEL CENTRAL */
+.center-panel{
+    width:260px;
+    background:black;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:40px;
+}
+
+/* TEXTOS */
+.center-panel h2{
+    font-size:34px;
+    font-style:italic;
+    font-weight:700;
+}
+
+.center-panel h3{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+/* TIMER */
+.timer{
+    background:#ffd500;
+    color:black;
+    width:180px;
+    height:70px;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:58px;
+    font-weight:900;
+    margin-bottom:30px;
+}
+
+/* ROUND SCORE */
+.round-score{
+    margin-top:20px;
+    font-size:55px;
+    font-weight:700;
+}
+
+/* BOTON FINALIZAR */
+.btn-exit{
+    margin-top:auto;
+    margin-bottom:30px;
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+/* HOVER */
+.btn-exit:hover{
+    background:#b91c1c;
+    transform:scale(1.03);
+}

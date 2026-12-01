@@ -1,0 +1,147 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f3f4f6;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    height: 90px;
+}
+
+.header-left {
+    width: 30%;
+    background: #dc2626;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 0% 100%);
+}
+
+.header-left h2 {
+    color: black;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    width: 70%;
+    background: #1e40af;
+}
+
+/* MAIN */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 80px;
+}
+
+/* LEFT */
+.content-left {
+    max-width: 550px;
+}
+
+.badge {
+    background: #dbeafe;
+    color: #1e3a8a;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 25px 0;
+    line-height: 1.3;
+}
+
+.blue {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.red {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+.buttons {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-right: 15px;
+}
+
+.btn-primary {
+    background: #1e3a8a;
+    color: white;
+}
+
+.btn-secondary {
+    background: #9ca3af;
+    color: white;
+}
+
+/* RIGHT IMAGE */
+.content-right img {
+    width: 340px;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 80px;
+    gap: 20px;
+}
+
+.card {
+    background: #e5e7eb;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 32%;
+    border-radius: 6px;
+}
+
+.card h3 {
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #333;
+}
+
+/* ICONOS */
+.icon {
+    font-size: 22px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.red-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.blue-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}

@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generar Gráficas PDF - TaekScore</title>
+    <style>
+        
+        body {
+            background-color: #001a8d;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .panel-container {
+            background: white;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        h2 { color: #333; margin-bottom: 50px; font-size: 2em; }
+
+        .pdf-grid {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 40px;
+        }
+
+        .pdf-column { display: flex; flex-direction: column; align-items: center; gap: 25px; }
+
+        .title-blue { color: #001a8d; margin-bottom: 10px; font-size: 1.5em; }
+        .title-red { color: #dc3545; margin-bottom: 10px; font-size: 1.5em; }
+
+        .pdf-btn {
+            padding: 20px 40px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            width: 220px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+        .pdf-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .blue { background-color: #001a8d; }
+        .red { background-color: #dc3545; }
+
+        .btn-regresar {
+            background: #6c757d;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+        }
+        .btn-regresar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+       
+        .header-info {
+            position: fixed;
+            top: 0;
+            right: 0;
+            text-align: right;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #333;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="header-info">
+    <strong>Sede:</strong> {{ nombre_sede }}<br>
+    <strong>Fecha:</strong> {{ fecha }}
+</div>
+
+<div class="panel-container">
+    <h2>Panel de Generación de Gráficas</h2>
+
+    <div class="pdf-grid">
+        <div class="pdf-column">
+            <h3 class="title-blue">VARONIL</h3>
+            <a href="{% url 'generar_pdf_descarga' cintas='blancas-amarillas' sexo='varonil' %}" class="pdf-btn blue">Cintas blancas y amarillas</a>
+            <a href="{% url 'generar_pdf_descarga' cintas='verdes-azules' sexo='varonil' %}" class="pdf-btn blue">Cintas verdes y azules</a>
+            <a href="{% url 'generar_pdf_descarga' cintas='rojas-negras' sexo='varonil' %}" class="pdf-btn blue">Cintas rojas y negras</a>
+        </div>
+
+        <div class="pdf-column">
+            <h3 class="title-red">FEMENIL</h3>
+            <a href="{% url 'generar_pdf_descarga' cintas='blancas-amarillas' sexo='femenil' %}" class="pdf-btn red">Cintas blancas y amarillas</a>
+            <a href="{% url 'generar_pdf_descarga' cintas='verdes-azules' sexo='femenil' %}" class="pdf-btn red">Cintas verdes y azules</a>
+            <a href="{% url 'generar_pdf_descarga' cintas='rojas-negras' sexo='femenil' %}" class="pdf-btn red">Cintas rojas y negras</a>
+        </div>
+    </div>
+
+    <a href="/dashboard/" class="btn-regresar">Regresar</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Peleador - TAESCORE</title>
+    <style>
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+            color: white !important;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-zoom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .form-container { display: flex; justify-content: center; padding: 20px; }
+        
+        .card-form {
+            background: white; /* Mantenemos la tarjeta limpia */
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .full-width { grid-column: span 2; }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccd6e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background: #fcfcfc;
+        }
+    </style>
+</head>
+<body style="background:#d1d8e0; font-family:Arial; padding:30px; color:#333;">
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #001a8d;">Editar Peleador</h1>
+    </div>
+    
+    <div class="form-container">
+        <form method="POST" class="card-form">
+            {% csrf_token %}
+            
+            <div class="full-width">
+                <label><b>Nombre(s):</b></label>
+                <input type="text" name="nombre" value="{{ peleador.nombre }}" required>
+            </div>
+            
+            <div>
+                <label><b>Apellido Paterno:</b></label>
+                <input type="text" name="apellido_paterno" value="{{ peleador.apellido_paterno }}" required>
+            </div>
+
+            <div>
+                <label><b>Apellido Materno:</b></label>
+                <input type="text" name="apellido_materno" value="{{ peleador.apellido_materno }}" required>
+            </div>
+            
+            <div>
+                <label><b>Fecha de Nacimiento:</b></label>
+                <input type="date" name="fecha_nacimiento" value="{{ peleador.fecha_nacimiento|date:'Y-m-d' }}" required>
+            </div>
+
+            <div>
+                <label><b>Sexo:</b></label>
+                <select name="sexo">
+                    <option value="M" {% if peleador.sexo == 'M' %}selected{% endif %}>Masculino</option>
+                    <option value="F" {% if peleador.sexo == 'F' %}selected{% endif %}>Femenino</option>
+                </select>
+            </div>
+
+            <div>
+                <label><b>Peso (kg):</b></label>
+                <input type="number" name="peso" step="0.01" value="{{ peleador.peso }}" required>
+            </div>
+
+            <div>
+                <label><b>Cinta:</b></label>
+                <input type="text" name="cinta" value="{{ peleador.cinta }}" required>
+            </div>
+
+            <div>
+                <label><b>Escuela:</b></label>
+                <select name="escuela">
+                    {% for e in escuelas %}
+                        <option value="{{ e.id }}" {% if e.id == peleador.escuela.id %}selected{% endif %}>
+                            {{ e.nombre_escuela }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="full-width" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px;">
+                <a href="{% url 'peleadores' %}" class="btn-zoom" style="background: #6c757d; margin-right: 15px;">Cancelar</a>
+                <button type="submit" class="btn-zoom" style="background: #28a745;">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

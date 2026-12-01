@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Coach - TAESCORE</title>
+    <style>
+        /* Efecto Zoom en botones */
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+            color: white !important;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-zoom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .form-container { display: flex; justify-content: center; padding: 20px; }
+        
+        .card-form {
+            background: white; 
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #ccd6e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background: #fcfcfc;
+        }
+    </style>
+</head>
+<body style="background:#d1d8e0; font-family:Arial; padding:30px; color:#333;">
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #001a8d;">Registrar Coach</h1>
+        <p>Escuela: <b>{{ escuela.nombre_escuela }}</b></p>
+    </div>
+    
+    <div class="form-container">
+        <form method="POST" class="card-form">
+            {% csrf_token %}
+            
+            <label><b>Nombre:</b></label>
+            <input type="text" name="nombre" required>
+            
+            <label><b>Apellido Paterno:</b></label>
+            <input type="text" name="apellido_paterno" required>
+
+            <label><b>Apellido Materno:</b></label>
+            <input type="text" name="apellido_materno">
+            
+            <label><b>Teléfono:</b></label>
+            <input type="tel" name="telefono" placeholder="Ej: 8711234567" required>
+            
+            <label><b>Rol:</b></label>
+            <select name="rol" required>
+                <option value="PRINCIPAL" {% if 'PRINCIPAL' in roles_existentes %}disabled{% endif %}>
+                    Coach Principal {% if 'PRINCIPAL' in roles_existentes %}(Ocupado){% endif %}
+                </option>
+                <option value="AUXILIAR_1" {% if 'AUXILIAR_1' in roles_existentes %}disabled{% endif %}>
+                    Auxiliar 1 {% if 'AUXILIAR_1' in roles_existentes %}(Ocupado){% endif %}
+                </option>
+                <option value="AUXILIAR_2" {% if 'AUXILIAR_2' in roles_existentes %}disabled{% endif %}>
+                    Auxiliar 2 {% if 'AUXILIAR_2' in roles_existentes %}(Ocupado){% endif %}
+                </option>
+            </select>
+
+            <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px;">
+                <a href="{% url 'escuelas' %}" class="btn-zoom" style="background: #6c757d; margin-right: 15px;">Cancelar</a>
+                <button type="submit" class="btn-zoom" style="background: #28a745;">Registrar Coach</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

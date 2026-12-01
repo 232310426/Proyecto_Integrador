@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Árbitro - TAESCORE</title>
+    <style>
+        /* Efecto Zoom en botones */
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+            color: white !important;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-zoom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Contenedor centrado */
+        .form-container { 
+            display: flex; 
+            justify-content: center; 
+            padding: 20px; 
+        }
+        
+        /* Tarjeta del formulario */
+        .card-form {
+            background: white; 
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        /* Estilo de inputs */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #ccd6e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background: #fcfcfc;
+        }
+    </style>
+</head>
+<body style="background:#d1d8e0; font-family:Arial; padding:30px; color:#333;">
+
+    {% include 'messages.html' %}
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #001a8d;">Editar Árbitro</h1>
+        <p>Modifica los datos del réferi central.</p>
+    </div>
+    
+    <div class="form-container">
+        <form method="POST" class="card-form">
+            {% csrf_token %}
+            
+            <label><b>Nombre(s) *</b></label>
+            <input type="text" name="nombre" value="{{ arbitro.nombre }}" required>
+            
+            <div style="display: flex; gap: 15px;">
+                <div style="flex: 1;">
+                    <label><b>Apellido Paterno *</b></label>
+                    <input type="text" name="apellido_paterno" value="{{ arbitro.apellido_paterno }}" required>
+                </div>
+                <div style="flex: 1;">
+                    <label><b>Apellido Materno</b></label>
+                    <input type="text" name="apellido_materno" value="{{ arbitro.apellido_materno|default:'' }}">
+                </div>
+            </div>
+            
+            <label><b>Teléfono</b></label>
+            <input type="text" name="telefono" value="{{ arbitro.telefono|default:'' }}">
+
+            <label><b>Correo Electrónico</b></label>
+            <input type="email" name="correo" value="{{ arbitro.correo|default:'' }}">
+
+            <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px;">
+                <a href="{% url 'arbitros' %}" class="btn-zoom" style="background: #6c757d; margin-right: 15px;">Cancelar</a>
+                <button type="submit" class="btn-zoom" style="background: #28a745;">Actualizar Árbitro</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

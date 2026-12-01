@@ -1,0 +1,149 @@
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI";
+}
+
+/* BODY */
+body{
+background:#0718a8;
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* CONTENEDOR */
+.container{
+width:100%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* PANEL */
+.panel{
+width:760px;
+
+background:#e4e4e4;
+
+border-radius:28px;
+
+padding:35px;
+}
+
+/* TITULO */
+.panel h1{
+font-size:28px;
+
+font-weight:500;
+
+margin-bottom:10px;
+}
+
+/* CONTENT */
+.content{
+display:flex;
+
+justify-content:space-between;
+
+gap:50px;
+}
+
+/* LEFT */
+.left{
+width:360px;
+}
+
+/* SUBTITULOS */
+.left h2,
+.right h2{
+font-size:20px;
+
+font-weight:500;
+
+margin-bottom:14px;
+}
+
+/* FAQ */
+.faq-box{
+background:#bfbfbf;
+
+padding:14px 18px;
+
+margin-bottom:8px;
+
+font-size:16px;
+}
+
+/* RIGHT */
+.right{
+width:250px;
+}
+
+/* CONTACTOS */
+.contact-box{
+background:#d0d0d0;
+
+border-radius:18px;
+
+padding:12px 14px;
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+margin-bottom:26px;
+}
+
+/* ICON */
+.icon{
+font-size:28px;
+}
+
+/* GREEN */
+.green{
+font-size:22px;
+}
+
+/* H3 */
+.contact-box h3{
+font-size:18px;
+
+font-weight:500;
+}
+
+/* P */
+.contact-box p{
+font-size:16px;
+}
+
+/* BOTONES */
+.buttons{
+display:flex;
+justify-content:center;
+
+margin-top:10px;
+}
+
+/* REGRESAR */
+.back-btn{
+background:#e11212;
+
+color:white;
+
+text-decoration:none;
+
+padding:10px 28px;
+
+border-radius:14px;
+
+font-size:18px;
+}

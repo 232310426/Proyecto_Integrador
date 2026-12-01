@@ -1,0 +1,181 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:#1e49c7;
+}
+
+/* LAYOUT GENERAL */
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    background:#1e49c7;
+    padding:25px 20px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* LOGO */
+.logo{
+    width:140px;
+    margin-bottom:30px;
+}
+
+/* MENU */
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.sidebar nav a{
+    background:#6f8edb;
+    padding:14px;
+    border-radius:6px;
+    text-decoration:none;
+    color:black;
+    font-weight:600;
+}
+
+.sidebar nav a.active{
+    background:#f27c7c;
+}
+
+/* USER FOOTER */
+.user{
+    margin-top:auto;
+    border-top:1px solid rgba(255,255,255,.3);
+    padding-top:20px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    color:white;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+/* CONTENIDO DERECHO */
+.content{
+    flex:1;
+    padding:50px;
+}
+
+/* PANEL CENTRAL */
+.panel{
+    background:#e5e5e5;
+    border-radius:40px;
+    padding:50px;
+}
+
+/* HEADER */
+.panel-header{
+    display:flex;
+    justify-content:flex-end;
+}
+
+/* BOTON INICIAR COMBATE */
+.btn-add{
+    background:#163f9b;
+    color:white;
+    text-decoration:none;
+
+    width:180px;
+    height:60px;
+
+    border-radius:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:16px;
+    font-weight:500;
+
+    transition:0.2s;
+}
+
+/* HOVER */
+.btn-add:hover{
+    background:#12337e;
+}
+
+/* GRID PDF */
+.pdf-grid{
+    display:flex;
+    justify-content:space-evenly;
+    margin-top:40px;
+}
+
+/* COLUMNAS */
+.pdf-column{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:35px;
+}
+
+/* TITULOS */
+.title-blue{
+    color:#163f9b;
+    font-weight:bold;
+}
+
+.title-red{
+    color:#d91c1c;
+    font-weight:bold;
+}
+
+/* BOTONES PDF */
+.pdf-btn{
+    width:240px;
+    height:70px;
+    border:none;
+    border-radius:45px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* VARONIL */
+.pdf-btn.blue{
+    background:#163f9b;
+}
+
+/* FEMENIL */
+.pdf-btn.red{
+    background:#d91c1c;
+}
+
+/* LINK PERFIL SIDEBAR */
+.user-link{
+    text-decoration:none;
+    color:white;
+    display:block;
+    border-radius:10px;
+    transition:0.2s ease;
+}
+
+/* EFECTO HOVER */
+.user-link:hover{
+    background:rgba(255,255,255,0.12);
+}
+
+/* OPCIONAL: animación leve */
+.user-link:active{
+    transform:scale(0.98);
+}

@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Configurar Sede ADUL - TAESCORE</title>
+    <style>
+        /* ESTILO UNIFICADO */
+        body { background-color: #f4f7f6; margin: 0; font-family: Arial, sans-serif; color: #333; padding: 30px; }
+        
+        .header-container { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 20px;
+        }
+        
+        /* Botones con efecto Zoom */
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+            color: white !important;
+        }
+        .btn-zoom:hover { transform: scale(1.05); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Configuración de Sede</h1>
+        <a href="{% url 'dashboard' %}" class="btn-zoom" style="background:#6c757d;">Volver</a>
+    </div>
+
+    {% include 'messages.html' %}
+
+    <div class="container">
+        {% if sede %}
+        <div class="card" style="border-left: 5px solid #001a8d;">
+            <h3 style="margin-top: 0; color: #001a8d;">Sede Activa</h3>
+            <p style="margin: 5px 0;"><strong>Nombre:</strong> {{ sede.nombre }}</p>
+            <p style="margin: 5px 0;"><strong>Ubicación:</strong> {{ sede.direccion }}</p>
+            <p style="margin: 5px 0;"><strong>Encargado:</strong> {{ sede.encargado }}</p>
+            <p style="margin: 5px 0;"><strong>Fecha del Torneo:</strong> <span id="fecha-torneo">{{ sede.fecha_evento|date:'Y-m-d' }}</span></p>
+            
+            <div style="margin-top: 15px; padding: 15px; background: #001a8d; color: white; border-radius: 5px; text-align: center;">
+                <div style="font-size: 0.9em; margin-bottom: 5px;">TIEMPO PARA EL TORNEO:</div>
+                <div id="contador" style="font-size: 1.4em; font-weight: bold;">Calculando...</div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card" style="border: 1px solid #ffeeba; background: #fff3cd;">
+            <p style="margin: 0; color: #856404;">No hay ninguna sede configurada actualmente.</p>
+        </div>
+        {% endif %}
+
+        <form method="POST" class="card">
+            {% csrf_token %}
+            <label style="font-weight:bold;">Nombre de la Sede</label>
+            <input type="text" name="nombre" value="{{ sede.nombre|default:'' }}" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+            <label style="font-weight:bold;">Dirección</label>
+            <input type="text" name="direccion" value="{{ sede.direccion|default:'' }}" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+            <label style="font-weight:bold;">Fecha del Torneo</label>
+            <input type="date" name="fecha" value="{{ sede.fecha_evento|date:'Y-m-d' }}" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+            <label style="font-weight:bold;">Encargado</label>
+            <input type="text" name="encargado" value="{{ sede.encargado|default:'' }}" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+            <button type="submit" class="btn-zoom" style="background: #28a745; border: none; width: 100%; cursor: pointer;">
+                Guardar Sede
+            </button>
+        </form>
+
+        <script>
+            function actualizarCronometro() {
+                const fechaElemento = document.getElementById('fecha-torneo');
+                if (!fechaElemento) return;
+                const fechaTorneo = new Date(fechaElemento.innerText + "T00:00:00").getTime();
+                const ahora = new Date().getTime();
+                const diferencia = fechaTorneo - ahora;
+                if (diferencia <= 0) { document.getElementById("contador").innerHTML = "¡El torneo es hoy!"; return; }
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+                document.getElementById("contador").innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+            }
+            setInterval(actualizarCronometro, 1000);
+            actualizarCronometro();
+        </script>
+    </div>
+</body>
+</html>

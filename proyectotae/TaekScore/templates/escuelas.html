@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Escuelas - TAESCORE</title>
+    <style>
+        
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+            color: white !important;
+        }
+        .btn-zoom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body style="background:#f4f7f6; font-family:Arial; padding:30px; color:#333;">
+
+    {% include 'messages.html' %}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Escuelas y Coaches</h1>
+        <div>
+            <a href="{% url 'registrar_escuela' %}" class="btn-zoom" style="background:#28a745;">+ Nueva Escuela</a>
+            <a href="{% url 'dashboard' %}" class="btn-zoom" style="background:#6c757d; margin-left: 10px;">Volver</a>
+        </div>
+    </div>
+
+    <table style="width:100%; background:white; border-collapse:collapse; border-radius:10px; overflow:hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <thead style="background:#001a8d; color:white;">
+            <tr>
+                <th style="padding:15px; text-align:left;">Escuela</th>
+                <th style="text-align:left;">Coaches (Máx 3)</th>
+                <th style="text-align:center;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in escuelas %}
+            <tr style="border-bottom:1px solid #eee;">
+                <td style="padding:15px;">
+                    <strong style="color:#001a8d; font-size: 1.1em;">{{ e.nombre_escuela }}</strong><br>
+                    <small>{{ e.municipio }}, {{ e.estado }}</small>
+                </td>
+                
+                <td style="padding:15px;">
+                    <ul style="padding-left: 20px; margin: 0;">
+                        {% for coach in e.coaches.all %}
+                            <li style="margin-bottom: 8px;">
+                                <strong>{{ coach.nombre }}</strong> <em>({{ coach.get_rol_display }})</em>
+                                <br>
+                                <a href="{% url 'editar_coach' coach.id %}" style="color:#007bff; font-size:0.75em; text-decoration:none; margin-right:8px;">Editar</a>
+                                <a href="{% url 'eliminar_coach' coach.id %}" style="color:#dc3545; font-size:0.75em; text-decoration:none;">Eliminar</a>
+                            </li>
+                        {% empty %}
+                            <li style="color: #999; list-style: none; margin-left: -20px;">Sin coaches registrados</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if e.coaches.count < 3 %}
+                        <a href="{% url 'registrar_coach' e.id %}" class="btn-zoom" style="margin-top:10px; font-size: 0.8em; background: #ffc107; color: black !important; padding: 5px 10px;">
+                            + Agregar Coach
+                        </a>
+                    {% else %}
+                        <p style="color: #dc3545; font-size: 0.8em; margin-top: 5px; font-weight: bold;">Límite alcanzado</p>
+                    {% endif %}
+                </td>
+                
+                <td style="text-align:center;">
+                    <a href="{% url 'editar_escuela' e.id %}" style="background:#007bff; color:white; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:12px; margin-right:5px;">Editar Escuela</a>
+                    <a href="{% url 'eliminar_escuela' e.id %}" style="background:#dc3545; color:white; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:12px;">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="padding:20px; text-align:center;">No hay escuelas registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

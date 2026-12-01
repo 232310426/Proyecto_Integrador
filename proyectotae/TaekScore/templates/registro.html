@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - TAESCORE</title>
+    <link rel="stylesheet" href="{% static 'css/estilos_registro.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">TAESCORE</div>
+        <div>Entrena ▶ Gestiona ▶ Supera</div>
+    </header>
+
+    <div class="content">
+
+        <div class="left">
+            <h1>Registro de <span>usuario</span></h1>
+            <p>Crea tu cuenta y comienza a gestionar tu desempeño.</p>
+            <img src="{% static 'img/taekwondo.png' %}" alt="Taekwondo">
+        </div>
+
+        <div class="right">
+            
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert" style="color: #ff4d4d; margin-bottom: 15px; font-weight: bold; text-align: center;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'registro' %}" autocomplete="off">
+                {% csrf_token %}
+
+                <input type="text" name="hidden_user" style="display:none;" tabindex="-1">
+                <input type="password" name="hidden_pass" style="display:none;" tabindex="-1">
+
+                <div class="grid">
+                    <div style="grid-column: span 2;">
+                        <label>Nombre(s)</label>
+                        <input type="text" name="nombre" placeholder="Tu nombre" required autocomplete="off" value="{{ request.POST.nombre }}">
+                    </div>
+
+                    <div>
+                        <label>Apellido Paterno</label>
+                        <input type="text" name="apellido_paterno" placeholder="Primer apellido" required autocomplete="off" value="{{ request.POST.apellido_paterno }}">
+                    </div>
+
+                    <div>
+                        <label>Apellido Materno</label>
+                        <input type="text" name="apellido_materno" placeholder="Segundo apellido" autocomplete="off" value="{{ request.POST.apellido_materno }}">
+                    </div>
+
+                    <div style="grid-column: span 2;">
+                        <label>Correo electrónico</label>
+                        <input type="email" name="correo" placeholder="correo@ejemplo.com" required autocomplete="off" value="{{ request.POST.correo }}">
+                    </div>
+
+                    <div>
+                        <label>Contraseña</label>
+                        <input type="password" name="contrasena" required autocomplete="new-password">
+                    </div>
+
+                    <div>
+                        <label>Confirmar contraseña</label>
+                        <input type="password" name="confirmar_contrasena" required autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <a href="{% url 'inicio' %}" class="back">Cancelar</a>
+                    <button type="submit" class="login">Registrarse</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

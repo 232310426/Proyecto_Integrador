@@ -1,0 +1,133 @@
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI";
+}
+
+/* BODY */
+body{
+background:#07108f;
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* CONTENEDOR */
+.container{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* TARJETA */
+.card{
+width:350px;
+
+background:#d9d9d9;
+
+border-radius:15px;
+
+padding:40px 35px;
+}
+
+/* TITULO */
+.card h1{
+text-align:center;
+
+font-size:20px;
+
+margin-bottom:40px;
+
+font-weight:700;
+}
+
+/* INPUT GROUP */
+.input-group{
+margin-bottom:28px;
+}
+
+/* LABEL */
+.input-group label{
+display:block;
+
+margin-bottom:8px;
+
+font-size:15px;
+
+font-weight:600;
+
+color:black;
+}
+
+/* INPUT */
+.input-group input{
+width:100%;
+
+padding:12px;
+
+border:none;
+
+background:#ececec;
+
+outline:none;
+
+font-size:14px;
+}
+
+/* PLACEHOLDER */
+.input-group input::placeholder{
+color:#8a8a8a;
+font-weight:600;
+}
+
+/* BOTONES */
+.buttons{
+display:flex;
+justify-content:space-between;
+
+margin-top:60px;
+}
+
+/* BOTON BACK */
+.btn-back{
+width:140px;
+
+background:#e20d13;
+
+color:white;
+
+text-decoration:none;
+
+padding:12px 0;
+
+text-align:center;
+
+border-radius:25px;
+
+font-weight:700;
+}
+
+/* BOTON CONFIRMAR */
+.btn-confirm{
+width:140px;
+
+background:#123fa3;
+
+color:white;
+
+border:none;
+
+padding:12px 0;
+
+border-radius:25px;
+
+font-weight:700;
+
+cursor:pointer;
+}

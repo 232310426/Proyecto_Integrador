@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Árbitro - TAESCORE</title>
+    <style>
+        /* Efecto Zoom en botones */
+        .btn-zoom {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 12px 25px;
+            color: white !important;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-zoom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Contenedor centrado */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+
+        /* Tarjeta de confirmación */
+        .card-confirm {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .warning-icon {
+            font-size: 50px;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body style="background:#d1d8e0; font-family:Arial; margin:0; padding:0;">
+
+    <div class="main-container">
+        <div class="card-confirm">
+            <div class="warning-icon">⚠️</div>
+            <h2 style="color: #001a8d; margin-bottom: 10px;">¿Estás seguro?</h2>
+            <p style="color: #555; font-size: 1.1em; line-height: 1.5;">
+                Estás a punto de eliminar al árbitro: <br>
+                <strong style="color: #333;">{{ arbitro.nombre }} {{ arbitro.apellido_paterno }}</strong>.
+                <br>
+                <span style="color: #dc3545; font-size: 0.9em;">Atención: Esta acción es permanente y afectará las asignaciones de combates.</span>
+            </p>
+
+            <form method="POST" style="margin-top: 30px;">
+                {% csrf_token %}
+                
+                <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+                    <a href="{% url 'arbitros' %}" class="btn-zoom" style="background: #6c757d;">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-zoom" style="background: #dc3545;">
+                        SÍ, ELIMINAR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

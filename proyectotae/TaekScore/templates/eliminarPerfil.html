@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar perfil</title>
+
+    <link rel="stylesheet" href="{% static 'css/panel_eliminarPerfil.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Eliminar perfil</h1>
+
+        <p class="subtitle">
+            Si eliminas tu perfil, se borrara tu informacion
+            <br>
+            y contenido de forma permanente.
+        </p>
+
+        <div class="icon">
+            ❗
+        </div>
+
+        <div class="buttons">
+
+            <a href="/confirmarEliminarPerfil/" class="btn-delete">
+                Eliminar Perfil
+            </a>
+
+            <a href="/perfil/" class="btn-cancel">
+                Cancelar
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

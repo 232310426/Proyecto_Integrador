@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - TAESCORE</title>
+    <link rel="stylesheet" href="{% static 'css/estilos_login.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h2>Tu progreso, nuestra prioridad</h2>
+        <p>
+            Entrena con disciplina, gestiona con inteligencia 
+            y alcanza tu máximo potencial.
+        </p>
+
+        <img src="{% static 'img/logo2.png' %}" alt="Taekwondo">
+    </div>
+
+    <div class="right">
+        <h1>Inicio de Sesión</h1>
+        <p>Bienvenido a TAESCORE. Ingresa tus credenciales</p>
+        {% include 'messages.html' %}
+
+        <form method="POST" action="{% url 'login' %}" autocomplete="off">
+            {% csrf_token %}
+            
+            <input type="text" name="hidden_user" style="display:none;" tabindex="-1">
+            <input type="password" name="hidden_pass" style="display:none;" tabindex="-1">
+
+            <label>Correo electrónico</label>
+            <input type="email" name="correo" placeholder="Ingresa tu correo" required autocomplete="off">
+
+            <label>Contraseña</label>
+            <input type="password" name="contrasena" placeholder="Ingresa tu contraseña" required autocomplete="new-password">
+
+            <a href="{% url 'recuperar_contrasena' %}">
+                ¿Olvidaste tu contraseña?
+            </a>
+
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <p class="register">
+            ¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Jueces - TAESCORE</title>
+</head>
+<body style="background:#f4f7f6; font-family:Arial; padding:30px; color:#333;">
+
+    {% include 'messages.html' %}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Jueces Registrados</h1>
+        <div>
+            <a href="{% url 'registrar_juez' %}" style="background:#28a745; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:bold; transition: 0.2s; display:inline-block;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">+ Registrar Juez</a>
+            <a href="{% url 'dashboard' %}" style="background:#6c757d; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:bold; margin-left:10px; transition: 0.2s; display:inline-block;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Volver</a>
+        </div>
+    </div>
+
+    <table style="width:100%; background:white; border-collapse:collapse; border-radius:10px; overflow:hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <thead style="background:#001a8d; color:white;">
+            <tr>
+                <th style="padding:15px; text-align:left;">Nombre Completo</th>
+                <th style="text-align:left;">Correo</th>
+                <th style="text-align:left;">Teléfono</th>
+                <th style="text-align:center;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for j in jueces %}
+            <tr style="border-bottom:1px solid #eee;">
+                <td style="padding:15px;">
+                    <strong>{{ j.nombre }} {{ j.apellido_paterno }} {{ j.apellido_materno|default:"" }}</strong>
+                </td>
+                <td style="padding:15px;">{{ j.correo|default:"--" }}</td>
+                <td style="padding:15px;">{{ j.telefono|default:"--" }}</td>
+                <td style="text-align:center; padding:15px;">
+                    <a href="{% url 'editar_juez' j.id %}" style="background:#007bff; color:white; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:12px; margin-right:5px;">Editar</a>
+                    <a href="{% url 'eliminar_juez' j.id %}" style="background:#dc3545; color:white; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:12px;">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding:20px; text-align:center;">No hay jueces registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajustes</title>
+    <style>
+        body { background-color: #001a8d; margin: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        
+        .header-container { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 30px; background: #8d3330; box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+        }
+        
+        .nav-blue-btn { 
+            background-color: #357abd; color: white !important; padding: 10px 20px; 
+            border-radius: 8px; text-decoration: none; font-weight: 700;
+            transition: 0.3s; border: 2px solid rgba(255,255,255,0.2); 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: inline-block;
+        }
+        .nav-blue-btn:hover { background-color: #2c6699; transform: translateY(-2px); box-shadow: 0 6px 8px rgba(0,0,0,0.4); }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #ffffff; margin-bottom: 20px; padding-left: 15px; }
+        
+        .profile-card { background: #f2f2f2 !important; padding: 30px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        /* Tarjetas */
+        .info-box { background: #e0e0e0 !important; padding: 20px; border-radius: 8px; border-left: 5px solid #357abd; transition: 0.3s; }
+        .info-box:hover { background: #d1d5db !important; transform: translateX(10px); cursor: pointer; }
+        
+        
+        .status-banner { 
+            background: #ffffff; padding: 20px; border-radius: 10px; margin-bottom: 25px; 
+            border-left: 5px solid #28a745; display: flex; align-items: center; gap: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .card-link { text-decoration: none; display: block; }
+    </style>
+</head>
+<body>
+
+<header class="header-container">
+    <nav class="nav-left">
+        <a href="/perfil/" class="nav-blue-btn">⬅ Volver</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>⚙ Ajustes de Cuenta</h1>
+
+    <div class="status-banner">
+        <div style="font-size: 2em;">✅</div>
+        <div>
+            <h3 style="margin:0;">Cuenta Verificada</h3>
+            <p style="margin:0; color: #666;">Tu cuenta está segura y al día. Última actividad: Hoy.</p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <div class="info-grid">
+            <a href="{% url 'editar_perfil' %}" class="card-link">
+                <div class="info-box">
+                    <span style="color: #357abd; font-weight: bold;">👤 INFORMACIÓN PERSONAL</span>
+                </div>
+            </a>
+            <a href="#" class="card-link">
+                <div class="info-box">
+                    <span style="color: #357abd; font-weight: bold;">🔒 SEGURIDAD</span>
+                </div>
+            </a>
+            <a href="#" class="card-link">
+                <div class="info-box">
+                    <span style="color: #357abd; font-weight: bold;">🔔 NOTIFICACIONES</span>
+                </div>
+            </a>
+            <a href="{% url 'eliminar_perfil' %}" class="card-link">
+                <div class="info-box" style="border-left: 5px solid #d9534f;">
+                    <span style="color: #d9534f; font-weight: bold;">⚠️ ELIMINAR CUENTA</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

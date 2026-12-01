@@ -1,0 +1,169 @@
+/* RESET */
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#1e49c7;
+}
+
+/* LAYOUT GENERAL */
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    background:#1e49c7;
+    padding:25px 20px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* LOGO */
+.logo{
+    width:140px;
+    margin-bottom:30px;
+}
+
+/* MENU */
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+/* BOTONES MENU */
+.sidebar nav a{
+    background:#6f8edb;
+    padding:14px;
+    border-radius:6px;
+    text-decoration:none;
+    color:black;
+    font-weight:600;
+}
+
+/* ACTIVO */
+.sidebar nav a.active{
+    background:#f27c7c;
+}
+
+/* FOOTER USER */
+.user{
+    margin-top:auto;
+    border-top:1px solid rgba(255,255,255,.3);
+    padding-top:20px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    color:white;
+}
+
+/* AVATAR */
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+/* CONTENIDO DERECHO */
+.content{
+    flex:1;
+    padding:50px;
+}
+
+/* PANEL */
+.panel{
+    background:#e5e5e5;
+    border-radius:40px;
+    padding:40px;
+}
+
+/* HEADER PANEL */
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* BOTON REGISTRAR */
+.btn-add{
+    background:#163f9b;
+    color:white;
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* BUSCADOR */
+.search-box{
+    background:#cfd4dc;
+    padding:12px;
+    border-radius:6px;
+    margin:20px 0;
+    display:flex;
+    align-items:center;
+}
+
+/* INPUT BUSCAR */
+.search-box input{
+    border:none;
+    background:transparent;
+    outline:none;
+    width:100%;
+}
+
+/* TABLA */
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* ENCABEZADO TABLA */
+.table th{
+    text-align:left;
+    padding:12px;
+    border-bottom:2px solid #777;
+    border-right:1px solid #777;
+}
+
+/* CELDAS TABLA */
+.table td{
+    padding:28px 12px;
+    border-right:1px solid #777;
+}
+
+/* QUITAR BORDE FINAL */
+.table th:last-child,
+.table td:last-child{
+    border-right:none;
+}
+
+/* FILAS ALTAS COMO EN DISEÑO */
+.table tbody tr{
+    height:80px;
+}
+
+/* ACCIONES */
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+/* BOTON EDITAR */
+.btn-edit{
+    width:70px;
+    height:28px;
+    background:#163f9b;
+    border:none;
+}
+
+/* BOTON ELIMINAR */
+.btn-delete{
+    width:28px;
+    height:28px;
+    background:#d91c1c;
+    border:none;
+}
